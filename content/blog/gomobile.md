@@ -2,7 +2,7 @@
 
 title = "Using go-mobile to build a native NDK with Go. On Windows."
 description = "Trying to make sense of go-mobile and advantages"
-date = 2026-11-17
+date = 2026-11-17T10:00:00-07:00
 
 [taxonomies]
 tags = ["go-mobile"]

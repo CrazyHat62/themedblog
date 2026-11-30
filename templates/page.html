@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+{% block main %}
+<article>
+  {% include "injects/page_start.html" %}
+  <header class="mb-16">
+    <h1 class="my-0! pb-3">{{ page.title }}</h1>
+    {{ <_page_info page={page} on_page={true} /> }}
+  </header>
+  {{ <_cover_image /> }}
+  {{ <_toc conf={config.extra.toc} def={true} /> }}
+  <!-- Content -->
+   {% if page.taxonomies.series %}
+  {% set current_series_name = page.taxonomies.series[0] %}
+  {% set series_taxonomy = get_taxonomy(kind="series") %}
+
+  {% for term in series_taxonomy.items %}
+    {% if term.name == current_series_name %}
+      {% set series_pages = term.pages | reverse %}
+      {% set total_parts = series_pages | length %}
+
+      <nav class="series-toc" aria-label="Series navigation">
+        <div class="series-header">
+          <strong>Series:</strong> <a href="{{ term.permalink | safe }}">{{ term.name }}</a>
+          <span class="series-count">
+            {% for p in series_pages %}
+              {% if p.permalink == page.permalink %}
+                (Part {{ loop.index }} of {{ total_parts }})
+              {% endif %}
+            {% endfor %}
+          </span>
+        </div>
+
+        <ol class="series-list">
+          {% for p in series_pages %}
+            {% if p.permalink == page.permalink %}
+              <li class="current-part" aria-current="page">
+                <strong>{{ p.title }}</strong> <span>(You are here)</span>
+              </li>
+            {% else %}
+              <li>
+                <a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ol>
+      </nav>
+
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+
+  <section>{{ page.content | safe }}</section>
+  <hr />
+  {{ <_post_taxonomies /> }}
+  {%- if page.lower is map or page.higher is map %}
+  {{ <_post_navigation invert={config.extra.invert_page_navigation} /> }}
+  {%- endif %}
+  {%- if page.extra.comment | default(value=config.extra.comment) %}
+  {{ <_giscus conf={config.extra.giscus} /> }}
+  {%- endif %}
+  {% include "injects/page_end.html" %}
+</article>
+{% endblock main %}

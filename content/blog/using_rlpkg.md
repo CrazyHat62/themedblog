@@ -2,7 +2,7 @@
 
 title = "Using raylib-go and rlpkg to build a native NDK with Go. On Windows."
 description = "Making raylib-go work on Android is difficult the first time."
-date = 2026-11-18
+date = 2026-11-18T10:00:00-07:00
 
 [taxonomies]
 tags = ["rlpkg"]

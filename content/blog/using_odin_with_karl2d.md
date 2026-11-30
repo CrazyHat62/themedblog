@@ -2,7 +2,7 @@
 
 title = "Using Odin-lang with Karl2d for 2D game development"
 description = "Sometimes a little help is welcome"
-date = 2026-11-30
+date = 2026-11-30T10:00:00-07:00
 
 [taxonomies]
 tags = ["odin","karl2D"]
